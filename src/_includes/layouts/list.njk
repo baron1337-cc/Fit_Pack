@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+---
+{%- set list = sp.list %}
+<main id="main" class="wrap">
+  {% breadcrumbs %}
+
+  <header class="page-head">
+    <h1>{{ list.title }}</h1>
+    <p class="page-head__lead">{{ list.description }}</p>
+  </header>
+
+  {%- if sp.number == 1 and list.clusters.length %}
+  <nav class="clusters" aria-label="Темы раздела">
+    <ul>
+      {%- for c in list.clusters %}
+      {%- set pillar = collections.articles | pillarOf(list.slug, c.slug) %}
+      <li>{% if pillar %}<a href="{{ pillar.url }}">{{ c.title }}</a>{% else %}<a class="is-soon" href="/{{ list.slug }}/" tabindex="-1" aria-disabled="true" title="Скоро">{{ c.title }}</a>{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </nav>
+  {%- endif %}
+
+  {%- if sp.items.length %}
+  <ul class="entries">
+    {%- for item in sp.items %}{% include "components/entry.njk" %}{% endfor %}
+  </ul>
+  {%- else %}
+  <p class="empty">Здесь пока нет статей. Они появятся совсем скоро.</p>
+  {%- endif %}
+
+  {%- if sp.total > 1 %}
+  <nav class="pager" aria-label="Страницы">
+    {% if sp.prev %}<a href="{{ sp.prev }}" rel="prev">Назад</a>{% else %}<span></span>{% endif %}
+    <span>Страница {{ sp.number }} из {{ sp.total }}</span>
+    {% if sp.next %}<a href="{{ sp.next }}" rel="next">Дальше</a>{% else %}<span></span>{% endif %}
+  </nav>
+  {%- endif %}
+</main>

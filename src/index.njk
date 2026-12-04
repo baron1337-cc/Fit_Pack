@@ -1,0 +1,69 @@
+---
+layout: layouts/base.njk
+permalink: /
+title: FitPack
+metaTitle: "FitPack — спорт и питание без лишней воды"
+description: "Понятные статьи про тренировки, питание и спортивные добавки: что работает, как выбрать и не переплатить."
+---
+{%- set latest = collections.articles | limit(8) %}
+{%- set picks = collections.articles | ofTypes(['best','compare','review']) | limit(4) %}
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <h1>Спорт и питание без лишней воды</h1>
+        <p class="hero__lead">Тренировки, питание и добавки: что работает, сколько нужно и за что не стоит переплачивать. Каждая статья с источниками и датой обновления.</p>
+        <div class="hero__actions">
+          <a class="btn btn--pine" href="#temy">Выбрать тему</a>
+          <a class="btn btn--buy" href="/podborki/">Что выбрать</a>
+        </div>
+      </div>
+
+      <section class="label" aria-label="Состав сайта">
+        <p class="label__title">Состав сайта</p>
+        <p class="label__sub">В одной порции: одна нужная вам статья</p>
+        <dl class="label__rows">
+          {%- for s in sections %}
+          <div class="label__row"><dt><a href="/{{ s.slug }}/">{{ s.title }}</a></dt><dd>{% set n = collections.articles | countIn(s.slug) %}{{ 'скоро' if n == 0 else (n + (' статья' if n == 1 else ' статей')) }}</dd></div>
+          {%- endfor %}
+          <div class="label__row label__row--heavy"><dt>Воды</dt><dd>0 %</dd></div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section class="block" id="temy">
+    <div class="wrap">
+      <div class="block__head"><h2>С чего начать</h2><p>Выберите цель, остальное найдём внутри.</p></div>
+      <div class="topics">
+        {%- for s in sections %}
+        <a class="topic" href="/{{ s.slug }}/">
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.description }}</p>
+          <span class="topic__count">{% set n = collections.articles | countIn(s.slug) %}{{ 'Скоро' if n == 0 else (n + (' статья' if n == 1 else ' статей')) }}</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  {%- if picks.length %}
+  <section class="block">
+    <div class="wrap">
+      <div class="block__head"><h2>Что выбрать</h2><p><a href="/podborki/">Все подборки</a></p></div>
+      <ul class="entries">
+        {%- for item in picks %}{% include "components/entry.njk" %}{% endfor %}
+      </ul>
+    </div>
+  </section>
+  {%- endif %}
+
+  <section class="block">
+    <div class="wrap">
+      <div class="block__head"><h2>Свежее</h2></div>
+      <ul class="entries">
+        {%- for item in latest %}{% include "components/entry.njk" %}{% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,34 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="/">FIT<b>PACK</b></a>
+        <p>{{ site.tagline }}. Разбираем тренировки, питание и спортивные добавки на основе исследований.</p>
+      </div>
+      <div>
+        <h2>Разделы</h2>
+        <ul>
+          {%- for s in sections %}
+          <li><a href="/{{ s.slug }}/">{{ s.title }}</a></li>
+          {%- endfor %}
+          <li><a href="/podborki/">Подборки и обзоры</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>О сайте</h2>
+        <ul>
+          <li><a href="/o-sayte/">О FitPack</a></li>
+          <li><a href="/redaktsionnaya-politika/">Как мы выбираем и проверяем</a></li>
+          <li><a href="/partnerskie-ssylki/">Партнёрские ссылки</a></li>
+          <li><a href="/kontakty/">Контакты</a></li>
+          <li><a href="/politika-konfidentsialnosti/">Политика конфиденциальности</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__legal">
+      Материалы сайта носят информационный характер и не заменяют консультацию врача или тренера.
+      Некоторые ссылки на сайте партнёрские: за покупку по ним мы можем получить вознаграждение, цена для вас не меняется.
+      © {{ site.startYear }} {{ site.name }}.
+    </p>
+  </div>
+</footer>

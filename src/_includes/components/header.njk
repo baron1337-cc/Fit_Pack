@@ -1,0 +1,26 @@
+<header class="site-header">
+  <div class="wrap site-header__bar">
+    <a class="logo" href="/" aria-label="FitPack — на главную">FIT<b>PACK</b></a>
+
+    <nav class="nav-desktop" aria-label="Основное меню">
+      <ul>
+        {%- for s in sections %}
+        <li><a href="/{{ s.slug }}/"{% if page.url.startsWith('/' + s.slug + '/') or (section == s.slug) %} aria-current="true"{% endif %}>{{ s.title }}</a></li>
+        {%- endfor %}
+        <li><a href="/podborki/"{% if page.url.startsWith('/podborki/') %} aria-current="true"{% endif %}>Подборки</a></li>
+        <li><a href="/poisk/">Поиск</a></li>
+      </ul>
+    </nav>
+
+    <details class="nav-mobile">
+      <summary>Меню</summary>
+      <ul>
+        {%- for s in sections %}
+        <li><a href="/{{ s.slug }}/">{{ s.title }}</a></li>
+        {%- endfor %}
+        <li><a href="/podborki/">Подборки</a></li>
+        <li><a href="/poisk/">Поиск</a></li>
+      </ul>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,117 @@
+---
+layout: layouts/base.njk
+---
+{%- set sec = section | sectionBy %}
+{%- set tocItems = content | toc %}
+{%- set hasProducts = ('class="product ' in content) %}
+{%- set isMoney = hasProducts or type == 'best' or type == 'review' or type == 'compare' %}
+<main id="main" class="wrap">
+  {% breadcrumbs %}
+  {% articleLd %}
+
+  <div class="article">
+    <aside class="article__aside">
+      {%- if tocItems.length >= 3 %}
+      <details class="toc" open>
+        <summary>Содержание</summary>
+        <ol>
+          {%- for t in tocItems %}
+          <li><a href="#{{ t.id }}">{{ t.text }}</a></li>
+          {%- endfor %}
+        </ol>
+      </details>
+      <script>if(matchMedia('(max-width:63.99rem)').matches){document.querySelector('.toc').removeAttribute('open')}</script>
+      {%- endif %}
+    </aside>
+
+    <article class="article__main" data-pagefind-body>
+      <h1>{{ title }}</h1>
+      <p class="article__lead">{{ lead or description }}</p>
+
+      <div class="article__meta">
+        <span>Автор: <strong>{{ authors[author].name }}</strong></span>
+        <span>Обновлено: <strong>{{ (updated or date) | dateRu }}</strong></span>
+        {%- if type != 'tool' %}<span>{{ content | readingTime }} мин чтения</span>{% endif %}
+      </div>
+
+      {%- if isMoney %}
+      <p class="note-ad">В статье есть партнёрские ссылки. Мы получаем комиссию, если вы покупаете по ним, цена для вас не меняется. <a href="/partnerskie-ssylki/">Как мы выбираем товары</a>.</p>
+      {%- endif %}
+
+      {%- if facts or verdict %}
+      <section class="facts label" aria-label="Коротко">
+        <p class="label__title">Коротко</p>
+        {%- if verdict %}<p class="facts__verdict">{{ verdict }}</p>{% endif %}
+        {%- if facts %}
+        <dl class="label__rows">
+          {%- for f in facts %}
+          <div class="label__row"><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
+          {%- endfor %}
+        </dl>
+        {%- endif %}
+      </section>
+      {%- endif %}
+
+      <div class="prose">
+        {{ content | safe }}
+      </div>
+
+      {# Главная статья темы автоматически показывает все статьи этой темы #}
+      {%- if pillar and cluster %}
+      {%- set spokes = collections.articles | inCluster(section, cluster) %}
+      {%- if spokes.length %}
+      <section class="more">
+        <h2>Все материалы по теме</h2>
+        <ul class="entries">
+          {%- for item in spokes %}{% include "components/entry.njk" %}{% endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+      {%- endif %}
+
+      {%- if faq %}
+      <section class="faq">
+        <h2>Частые вопросы</h2>
+        {%- for f in faq %}
+        <details>
+          <summary>{{ f.q }}</summary>
+          <p>{{ f.a }}</p>
+        </details>
+        {%- endfor %}
+      </section>
+      {%- endif %}
+
+      {%- if sources %}
+      <section class="sources">
+        <h2>Источники</h2>
+        <ol>
+          {%- for s in sources %}
+          <li><a href="{{ s.url }}" rel="noopener" target="_blank">{{ s.title }}</a></li>
+          {%- endfor %}
+        </ol>
+      </section>
+      {%- endif %}
+
+      {%- if sec and sec.medical %}
+      <p class="disclaimer">Статья носит информационный характер и не заменяет консультацию врача. При хронических заболеваниях, беременности и приёме лекарств обсудите изменения в питании и добавки со специалистом. <a href="/redaktsionnaya-politika/">Как мы проверяем материалы</a>.</p>
+      {%- endif %}
+
+      <div class="author">
+        <p><span class="author__name">{{ authors[author].name }}.</span> {{ authors[author].bio }}</p>
+      </div>
+    </article>
+  </div>
+
+  {# Что почитать дальше: сначала вручную выбранные, затем автоподбор #}
+  {%- set manual = collections.articles | pick(related) %}
+  {%- set auto = collections.articles | relatedTo(page.url, 4) %}
+  {%- set nextReads = (manual.concat(auto)) | limit(4) %}
+  {%- if nextReads.length %}
+  <section class="more" style="max-width:var(--measure);margin-inline:auto">
+    <h2>Что почитать дальше</h2>
+    <ul class="entries">
+      {%- for item in nextReads %}{% include "components/entry.njk" %}{% endfor %}
+    </ul>
+  </section>
+  {%- endif %}
+</main>

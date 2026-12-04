@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+---
+<main id="main" class="wrap">
+  {% breadcrumbs %}
+  <div class="article" style="display:block;max-width:var(--measure);margin-inline:auto">
+    <h1>{{ title }}</h1>
+    <div class="prose">
+      {{ content | safe }}
+    </div>
+  </div>
+</main>

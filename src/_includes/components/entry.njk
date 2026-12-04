@@ -1,0 +1,12 @@
+<li class="entry">
+  <a class="entry__link" href="{{ item.url }}">
+    <h3>{{ item.data.title }}</h3>
+    <p>{{ item.data.description }}</p>
+  </a>
+  <div class="entry__meta">
+    <strong>{{ item.data.type | typeLabel }}</strong>
+    {%- set es = item.data.section | sectionBy %}
+    {%- if es %}<span>{{ es.title }}</span>{% endif %}
+    <span>Обновлено {{ (item.data.updated or item.data.date) | dateRu }}</span>
+  </div>
+</li>

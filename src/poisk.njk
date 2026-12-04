@@ -1,0 +1,39 @@
+---
+layout: layouts/base.njk
+permalink: /poisk/
+title: Поиск по сайту
+metaTitle: "Поиск по сайту — FitPack"
+description: "Найдите статью на FitPack по ключевому слову."
+noindex: true
+---
+<main id="main" class="wrap">
+  {% breadcrumbs %}
+  <div class="article" style="display:block;max-width:var(--measure);margin-inline:auto">
+    <h1>Поиск по сайту</h1>
+    <div id="search" class="search-box"></div>
+    <noscript><p>Для поиска нужен включённый JavaScript.</p></noscript>
+  </div>
+</main>
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+<script src="/pagefind/pagefind-ui.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    if (!window.PagefindUI) return;
+    new PagefindUI({
+      element: '#search',
+      showSubResults: false,
+      showImages: false,
+      translations: {
+        placeholder: 'Например: креатин',
+        clear_search: 'Очистить',
+        load_more: 'Показать ещё',
+        search_label: 'Поиск по сайту',
+        filters_label: 'Фильтры',
+        zero_results: 'По запросу [SEARCH_TERM] ничего не нашлось',
+        many_results: '[COUNT] результатов по запросу [SEARCH_TERM]',
+        one_result: '[COUNT] результат по запросу [SEARCH_TERM]',
+        searching: 'Ищем [SEARCH_TERM]…'
+      }
+    });
+  });
+</script>
