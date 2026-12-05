@@ -1,3 +1,12 @@
+# Автопубликация сайта на GitHub Pages (бесплатно).
+#
+# Как пользоваться:
+#  1) Любой коммит в ветку main собирает и публикует сайт.
+#  2) Если в корень репозитория залить архив fitpack-site.zip (или fitpack-site (2).zip и т.п.),
+#     он сам распакуется (папки загружать вручную не нужно), после чего сайт соберётся.
+#
+# Один раз включи: репозиторий → Settings → Pages → Source: «GitHub Actions».
+
 name: Deploy to GitHub Pages
 
 on:
@@ -17,11 +26,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Распаковать fitpack-site.zip (если он загружен)
+      - name: Распаковать архив fitpack-site*.zip (если он загружен)
         run: |
-          if [ -f fitpack-site.zip ]; then
-            unzip -o -q fitpack-site.zip -x ".github/*"
-            rm fitpack-site.zip
+          if compgen -G "fitpack-site*.zip" > /dev/null; then
+            for z in fitpack-site*.zip; do
+              echo "Распаковываю: $z"
+              unzip -o -q "$z" -x ".github/*"
+              rm -f "$z"
+            done
             git config user.name "github-actions"
             git config user.email "github-actions@users.noreply.github.com"
             git add -A
@@ -41,7 +53,7 @@ jobs:
         env:
           PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
           SITE_URL: ${{ steps.pages.outputs.base_url }}
-      - name: Check
+      - name: Check (битые ссылки, мета-теги). Результат смотри в логе
         run: npm run check
         continue-on-error: true
         env:
