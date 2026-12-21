@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t1">
+  <title id="t1">Фитнес-резинки: четыре уровня сопротивления от лёгкой к тяжёлой</title>
+  <rect width="800" height="450" fill="#ffffff"/>
+  <text x="40" y="60" font-family="Onest, Arial, sans-serif" font-size="28" font-weight="700" fill="#101613">Фитнес-резинки: 4 уровня сопротивления</text>
+  <text x="40" y="92" font-family="Onest, Arial, sans-serif" font-size="18" fill="#3d4a44">Чем толще и жёстче резинка, тем тяжелее подход</text>
+  <g font-family="Onest, Arial, sans-serif" font-size="20">
+    <rect x="40" y="130" width="400" height="56" rx="10" fill="#ffd43b"/>
+    <text x="60" y="165" fill="#101613">1. Лёгкая: разминка и новички</text>
+    <rect x="40" y="200" width="500" height="56" rx="10" fill="#8fc2ab"/>
+    <text x="60" y="235" fill="#101613">2. Средняя: основа большинства упражнений</text>
+    <rect x="40" y="270" width="600" height="56" rx="10" fill="#0b5d44"/>
+    <text x="60" y="305" fill="#ffffff">3. Плотная: тяга и жим</text>
+    <rect x="40" y="340" width="700" height="56" rx="10" fill="#101613"/>
+    <text x="60" y="375" fill="#ffffff">4. Тяжёлая: для опытных</text>
+  </g>
+  <text x="40" y="425" font-family="Onest, Arial, sans-serif" font-size="18" fill="#3d4a44">Берите уровень, на котором последние 1–2 повторения даются с усилием.</text>
+</svg>

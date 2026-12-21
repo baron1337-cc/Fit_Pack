@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t4">
+  <title id="t4">Что есть до и после тренировки: три шага дня</title>
+  <rect width="800" height="450" fill="#ffffff"/>
+  <text x="40" y="60" font-family="Onest, Arial, sans-serif" font-size="28" font-weight="700" fill="#101613">До, во время и после тренировки</text>
+  <line x1="100" y1="200" x2="700" y2="200" stroke="#101613" stroke-width="4"/>
+  <g font-family="Onest, Arial, sans-serif" text-anchor="middle">
+    <circle cx="150" cy="200" r="22" fill="#8fc2ab"/>
+    <text x="150" y="160" font-size="22" font-weight="700" fill="#101613">До</text>
+    <text x="150" y="250" font-size="18" fill="#101613">Лёгкая еда</text>
+    <text x="150" y="278" font-size="18" fill="#101613">углеводы + немного белка</text>
+
+    <circle cx="400" cy="200" r="22" fill="#0b5d44"/>
+    <text x="400" y="160" font-size="22" font-weight="700" fill="#101613">Тренировка</text>
+    <text x="400" y="250" font-size="18" fill="#101613">Силовые подходы</text>
+    <text x="400" y="278" font-size="18" fill="#101613">вода под рукой</text>
+
+    <circle cx="650" cy="200" r="22" fill="#ffd43b"/>
+    <text x="650" y="160" font-size="22" font-weight="700" fill="#101613">После</text>
+    <text x="650" y="250" font-size="18" fill="#101613">Белок + углеводы</text>
+    <text x="650" y="278" font-size="18" fill="#101613">в течение дня</text>
+  </g>
+  <text x="40" y="380" font-family="Onest, Arial, sans-serif" font-size="20" fill="#101613">Главное — норма белка и калорий за весь день.</text>
+  <text x="40" y="415" font-family="Onest, Arial, sans-serif" font-size="18" fill="#3d4a44">Точное время важно меньше, чем регулярность.</text>
+</svg>

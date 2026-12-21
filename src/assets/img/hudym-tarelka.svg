@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t3">
+  <title id="t3">Тарелка для набора массы: белок, углеводы, овощи и жиры</title>
+  <rect width="800" height="450" fill="#ffffff"/>
+  <text x="40" y="60" font-family="Onest, Arial, sans-serif" font-size="28" font-weight="700" fill="#101613">Тарелка для набора массы</text>
+  <g transform="translate(400,250)">
+    <circle r="150" fill="#f4f7f5" stroke="#101613" stroke-width="3"/>
+    <path d="M0 0 L0 -150 A150 150 0 0 1 150 0 Z" fill="#0b5d44"/>
+    <path d="M0 0 L150 0 A150 150 0 0 1 0 150 Z" fill="#ffd43b"/>
+    <path d="M0 0 L0 150 A150 150 0 0 1 -150 0 Z" fill="#8fc2ab"/>
+    <path d="M0 0 L-150 0 A150 150 0 0 1 0 -150 Z" fill="#e6ebe8"/>
+  </g>
+  <g font-family="Onest, Arial, sans-serif" font-size="20" fill="#101613">
+    <text x="580" y="170">Белок</text>
+    <text x="580" y="198" font-size="16" fill="#3d4a44">мясо, рыба, творог</text>
+    <text x="580" y="330">Крупа и картофель</text>
+    <text x="580" y="358" font-size="16" fill="#3d4a44">энергия для тренировок</text>
+    <text x="40" y="330">Овощи</text>
+    <text x="40" y="358" font-size="16" fill="#3d4a44">объём и клетчатка</text>
+    <text x="40" y="170">Жиры</text>
+    <text x="40" y="198" font-size="16" fill="#3d4a44">масло, орехи — понемногу</text>
+  </g>
+</svg>

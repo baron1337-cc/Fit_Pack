@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-labelledby="t5">
+  <title id="t5">Домашний зал: что покупать по порядку — от резинок до тренажёра</title>
+  <rect width="800" height="450" fill="#ffffff"/>
+  <text x="40" y="60" font-family="Onest, Arial, sans-serif" font-size="28" font-weight="700" fill="#101613">Что покупать по порядку</text>
+  <g font-family="Onest, Arial, sans-serif" font-size="20" fill="#101613">
+    <rect x="60" y="330" width="160" height="60" rx="8" fill="#ffd43b"/>
+    <text x="140" y="367" text-anchor="middle">1. Резинки</text>
+    <rect x="240" y="270" width="160" height="120" rx="8" fill="#8fc2ab"/>
+    <text x="320" y="307" text-anchor="middle">2. Коврик</text>
+    <text x="320" y="337" text-anchor="middle">и гантели</text>
+    <rect x="420" y="210" width="160" height="180" rx="8" fill="#0b5d44"/>
+    <text x="500" y="250" text-anchor="middle" fill="#ffffff">3. Скамья</text>
+    <text x="500" y="280" text-anchor="middle" fill="#ffffff">и турник</text>
+    <rect x="600" y="150" width="160" height="240" rx="8" fill="#101613"/>
+    <text x="680" y="195" text-anchor="middle" fill="#ffffff">4. Тренажёр</text>
+    <text x="680" y="225" text-anchor="middle" fill="#ffffff" font-size="16">если есть место</text>
+  </g>
+  <text x="40" y="420" font-family="Onest, Arial, sans-serif" font-size="18" fill="#3d4a44">Начинайте с нижней ступеньки: она дешевле и подходит большинству.</text>
+</svg>
